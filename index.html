@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Racó de Collserola — Restaurant Barcelona</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verd: #2d4a2d;
+      --verd2: #3a5c3a;
+      --crema: #f5f0e4;
+      --marró: #7a5c3a;
+      --or: #c8a45a;
+      --gris: #6b6b6b;
+      --blanc: #fdfaf5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--blanc);
+      color: #2a2a2a;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(45,74,45,0.97);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--crema);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span { color: var(--or); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--crema);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--or); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      background:
+        linear-gradient(to bottom, rgba(20,38,20,0.55) 0%, rgba(20,38,20,0.75) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-pre {
+      display: inline-block;
+      border: 1px solid var(--or);
+      color: var(--or);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700;
+      color: var(--crema);
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--or);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(245,240,228,0.75);
+      margin-bottom: 48px;
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+
+    .hero-info {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-info-item {
+      text-align: center;
+    }
+
+    .hero-info-label {
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 4px;
+    }
+
+    .hero-info-val {
+      font-size: 0.9rem;
+      color: var(--crema);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--or);
+      color: #1a1a1a;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 40px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: #dbb96a; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--crema);
+      color: var(--crema);
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--or);
+      font-size: 1.4rem;
+      letter-spacing: 8px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+
+    .section-pre {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: var(--verd);
+    }
+
+    .section-body {
+      color: var(--gris);
+      font-size: 1rem;
+      line-height: 1.9;
+      max-width: 580px;
+    }
+
+    /* ── NOSALTRES ── */
+    .about { background: var(--crema); }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .pill {
+      border: 1px solid var(--or);
+      color: var(--marró);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+    }
+
+    /* ── CARTA ── */
+    .carta { background: var(--blanc); }
+
+    .carta-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .carta-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .carta-header .section-body { margin: 0 auto; text-align: center; }
+
+    .carta-section {
+      margin-bottom: 56px;
+    }
+
+    .carta-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--verd);
+      border-bottom: 2px solid var(--or);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carta-section-title span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+
+    .carta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .carta-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid #ece8df;
+      gap: 12px;
+    }
+
+    .carta-item:last-child { border-bottom: none; }
+
+    .carta-item-name {
+      font-size: 0.9rem;
+      color: #2a2a2a;
+      flex: 1;
+    }
+
+    .carta-item-name small {
+      display: block;
+      font-size: 0.75rem;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    .carta-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--marró);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    /* Menús destacats */
+    .menu-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .menu-card {
+      background: var(--verd);
+      color: var(--crema);
+      padding: 36px;
+    }
+
+    .menu-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--or);
+      margin-bottom: 6px;
+    }
+
+    .menu-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--crema);
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .menu-card ul {
+      list-style: none;
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: rgba(245,240,228,0.8);
+    }
+
+    .menu-card ul li::before {
+      content: "— ";
+      color: var(--or);
+    }
+
+    .menu-card-note {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: rgba(245,240,228,0.5);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ── HORARI / UBICACIÓ ── */
+    .info { background: var(--crema); }
+
+    .info-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .horari-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd8cc;
+      font-size: 0.9rem;
+    }
+
+    .horari-row:last-child { border-bottom: none; }
+    .horari-dia { color: var(--gris); }
+    .horari-hora { color: var(--verd); font-weight: 500; }
+    .tancat { color: #bbb !important; }
+
+    .ubicació-address {
+      font-size: 0.95rem;
+      color: var(--gris);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .mapa-btn {
+      display: inline-block;
+      background: var(--verd);
+      color: var(--crema);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 28px;
+      transition: background 0.2s;
+    }
+
+    .mapa-btn:hover { background: var(--verd2); }
+
+    /* ── CONTACTE ── */
+    .contacte { background: var(--verd); }
+
+    .contacte-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contacte .section-pre { color: var(--or); }
+    .contacte .section-title { color: var(--crema); }
+    .contacte .section-body { color: rgba(245,240,228,0.7); margin: 0 auto 48px; text-align: center; }
+
+    .contacte-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contacte-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(200,164,90,0.4);
+      padding: 14px 28px;
+      text-decoration: none;
+      color: var(--crema);
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .contacte-link:hover { background: rgba(200,164,90,0.15); border-color: var(--or); }
+
+    .contacte-link svg { width: 18px; height: 18px; fill: var(--or); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a2e1a;
+      padding: 36px 5%;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--or);
+      margin-bottom: 10px;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-inner, .info-inner, .menu-cards { grid-template-columns: 1fr; gap: 40px; }
+      .carta-grid { grid-template-columns: 1fr; }
+      .btn-outline { margin-left: 0; margin-top: 12px; display: block; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#inici" class="nav-logo">El <span>Racó</span> de Collserola</a>
+    <ul class="nav-links">
+      <li><a href="#nosaltres">Nosaltres</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#info">Horari</a></li>
+      <li><a href="#contacte">Contacte</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inici">
+    <div class="hero-pre">Cuina de mercat · Productes de temporada</div>
+    <h1>El Racó de<br><em>Collserola</em></h1>
+    <p class="hero-sub">L'entorn que ens envolta i aquestes terres ens ha inspirat en l'elecció dels plats</p>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <div class="hero-info-label">Horari</div>
+        <div class="hero-info-val">9:00 – 17:00</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">Ubicació</div>
+        <div class="hero-info-val">Sarrià-Sant Gervasi, Barcelona</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">Cuina</div>
+        <div class="hero-info-val">Catalana · Brasa · Mercat</div>
+      </div>
+    </div>
+    <a href="#carta" class="btn">Veure la carta</a>
+    <a href="#info" class="btn btn-outline">Com arribar</a>
+  </section>
+
+  <!-- NOSALTRES -->
+  <section class="about" id="nosaltres">
+    <div class="about-inner">
+      <img
+        class="about-img"
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80"
+        alt="Cuina de mercat El Racó de Collserola"
+      />
+      <div>
+        <p class="section-pre">El nostre racó</p>
+        <h2 class="section-title">Cuina honesta,<br>producte de mercat.</h2>
+        <p class="section-body">
+          Enclavats al cor de Collserola, la natura que ens envolta és la nostra
+          millor font d'inspiració. Treballem amb productes de temporada,
+          cuina a la brasa i receptes de tota la vida preparades amb cura i dedicació.
+        </p>
+        <p class="section-body" style="margin-top:14px;">
+          Des d'entrants de mercat fins a carns gourmet madurades,
+          passant per peixos a la brasa i el nostre menú de calçotada,
+          cada plat és una invitació a gaudir de la millor cuina catalana.
+        </p>
+        <div class="about-pills">
+          <div class="pill">Cuina a la brasa</div>
+          <div class="pill">Productes de temporada</div>
+          <div class="pill">Carns gourmet</div>
+          <div class="pill">Menú calçotada</div>
+          <div class="pill">Opció vegana</div>
+          <div class="pill">Menú infantil</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- CARTA -->
+  <section class="carta" id="carta">
+    <div class="carta-inner">
+
+      <div class="carta-header">
+        <p class="section-pre">La nostra carta</p>
+        <h2 class="section-title">Cuina de mercat<br>amb productes de temporada</h2>
+        <p class="section-body">Cada plat elaborat amb ingredients frescos i de proximitat.</p>
+      </div>
+
+      <!-- ENTRANTS -->
+      <div class="carta-section">
+        <div class="carta-section-title">Entrants</div>
+        <div class="carta-grid">
+          <div class="carta-item"><span class="carta-item-name">Tomàquets del Racó amb ventresca i piparres</span><span class="carta-item-price">13,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Amanida Collserola amb perles de mozzarella</span><span class="carta-item-price">9,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Teula de calçots amb salsa romesco <small>Temporada</small></span><span class="carta-item-price">12,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Taula de pernil ibèric Benito</span><span class="carta-item-price">19,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Canelons casolans farcits de carn d'olla</span><span class="carta-item-price">13,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Escalivada del Racó al Josper</span><span class="carta-item-price">11,20€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Carxofes a la brasa amb romesco <small>Temporada</small></span><span class="carta-item-price">9,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Macarrons a la bolonyesa</span><span class="carta-item-price">7,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Girgoles a la brasa amb salseta romesco</span><span class="carta-item-price">12,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Paella de marisc <small>Mínim 2 persones · p/p</small></span><span class="carta-item-price">17,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Carpaccio de peus de porc amb encurtits i confitura</span><span class="carta-item-price">12,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Burrata fresca italiana amb ous templats i tomàquet sec</span><span class="carta-item-price">11,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Mongetes del ganxet amb virutas de pernil de glà</span><span class="carta-item-price">13,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Graellada de verdures a la brasa amb salseta romesco</span><span class="carta-item-price">12,95€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Gamba vermella a la planxa <small>8 unitats</small></span><span class="carta-item-price">16,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Zamburiñas a la planxa <small>6 unitats</small></span><span class="carta-item-price">12,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">La nostre esqueixada de bacallà</span><span class="carta-item-price">13,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Fideuà amb all i oli <small>Mínim 2 persones · p/p</small></span><span class="carta-item-price">12,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Cargols a la llauna 50u <small>Tria la teva salsa</small></span><span class="carta-item-price">16,50€</span></div>
+        </div>
+      </div>
+
+      <!-- SALSES -->
+      <div class="carta-section">
+        <div class="carta-section-title">Salses i acompanyaments</div>
+        <div class="carta-grid">
+          <div class="carta-item"><span class="carta-item-name">Ximixurri</span><span class="carta-item-price">2,85€</span></div>
+          <div class="carta-item"><span class="carta-item-name">All i oli</span><span class="carta-item-price">2,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Romesco</span><span class="carta-item-price">2,20€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Torrada pà pagès</span><span class="carta-item-price">1,50€</span></div>
+        </div>
+      </div>
+
+      <!-- PEIXOS -->
+      <div class="carta-section">
+        <div class="carta-section-title">Els peixos a la brasa <span>amb guarnicions</span></div>
+        <div class="carta-grid">
+          <div class="carta-item"><span class="carta-item-name">Bunyols de bacallà casolans</span><span class="carta-item-price">10,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Orada a la brasa</span><span class="carta-item-price">13,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Gambes a la planxa</span><span class="carta-item-price">16,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Tonyina a la brasa</span><span class="carta-item-price">18,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Pota de pop a la brasa</span><span class="carta-item-price">22,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Pop a la gallega</span><span class="carta-item-price">24,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Calamars a la romana</span><span class="carta-item-price">12,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Bacallà amb tomàquet confitat al romaní</span><span class="carta-item-price">18,50€</span></div>
+        </div>
+      </div>
+
+      <!-- CARNS A LA BRASA -->
+      <div class="carta-section">
+        <div class="carta-section-title">Les carns a la brasa <span>amb guarnicions</span></div>
+        <div class="carta-grid">
+          <div class="carta-item"><span class="carta-item-name">Hamburguesa vegana, escull la teva!</span><span class="carta-item-price">9,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Filet de vedella 280g</span><span class="carta-item-price">22,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Llom alt de vaca 300g (Entrecot)</span><span class="carta-item-price">18,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Xurrasco de vedella</span><span class="carta-item-price">12,75€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Entranya de vedella</span><span class="carta-item-price">14,95€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Hamburguesa 200g 100% vedella</span><span class="carta-item-price">10,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">¼ pollastre</span><span class="carta-item-price">8,75€</span></div>
+          <div class="carta-item"><span class="carta-item-name">½ conill lechal</span><span class="carta-item-price">14,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Botifarra de pagès o botifarra negre</span><span class="carta-item-price">9,30€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Peus de porc</span><span class="carta-item-price">10,25€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Costelles i mitjanes de xai</span><span class="carta-item-price">17,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Costelletes i mitjanes de cabrit</span><span class="carta-item-price">18,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Espatlla de cabrit al carbó a baixa Tº</span><span class="carta-item-price">28,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Espatlla de xai al carbó a baixa Tº <small>2 persones</small></span><span class="carta-item-price">46,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Secret de porc ibèric</span><span class="carta-item-price">19,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Galtes de porc <small>2 unitats</small></span><span class="carta-item-price">13,50€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Presa de porc ibèrica</span><span class="carta-item-price">20,50€</span></div>
+        </div>
+      </div>
+
+      <!-- CARNS GOURMET -->
+      <div class="carta-section">
+        <div class="carta-section-title">Les nostres carns gourmet</div>
+        <div class="carta-grid">
+          <div class="carta-item"><span class="carta-item-name">Chuletón <small>Peces d'1kg–1,200Kg</small></span><span class="carta-item-price">51€/Kg</span></div>
+          <div class="carta-item"><span class="carta-item-name">T-bone <small>Peces d'1Kg–1,200Kg</small></span><span class="carta-item-price">53€/Kg</span></div>
+          <div class="carta-item"><span class="carta-item-name">Tomahawk <small>Peces d'1Kg–1,400Kg</small></span><span class="carta-item-price">58€/Kg</span></div>
+          <div class="carta-item"><span class="carta-item-name">Entrecot 500g</span><span class="carta-item-price">29,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Entrecot 1Kg</span><span class="carta-item-price">51,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Filet 280g</span><span class="carta-item-price">26,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Vacío argentí amb ximixurri</span><span class="carta-item-price">14,00€</span></div>
+          <div class="carta-item"><span class="carta-item-name">Picanya argentina amb ximixurri</span><span class="carta-item-price">16,00€</span></div>
+        </div>
+        <p style="font-size:0.78rem;color:#999;margin-top:12px;font-style:italic;">* Carn de vaca vella amb maduració de 45 dies · Guarnició: patatetes i pebrots del padró · Les carns gourmet al menjador interior NO es fan a taula</p>
+      </div>
+
+      <!-- MENÚS -->
+      <div class="carta-section">
+        <div class="carta-section-title">Els nostres menús</div>
+        <div class="menu-cards">
+
+          <div class="menu-card">
+            <div class="menu-card-title">Menú Calçotada</div>
+            <div class="menu-card-price">42€ <small style="font-size:1rem;color:var(--or)">p/p</small></div>
+            <ul>
+              <li>Platillo mini d'escalivada</li>
+              <li>Torrada de pà pagès amb allets i tomàquet</li>
+              <li>Teula de calçots amb romesco casolana</li>
+              <li>Graellada de carn (butifarró, xai, butifarra, xoriç i cansalada)</li>
+              <li>Opció vegana o vegetariana disponible</li>
+              <li>Crema catalana de postre</li>
+              <li>Vi de la casa (1 ampolla cada 4) i aigua mineral</li>
+              <li>Cafè + xarrup de la casa o copa de cava</li>
+            </ul>
+            <p class="menu-card-note">No es pot compartir · Per a taules completes · Calçots il·limitats<br>Ceres crianza (Ribera del Duero) +2€ p/p</p>
+          </div>
+
+          <div class="menu-card">
+            <div class="menu-card-title">Menú Infantil <small style="font-size:0.8rem;">(0-10 anys)</small></div>
+            <div class="menu-card-price">12,50€</div>
+            <ul>
+              <li>Macarrons + hamburguesa + patates</li>
+              <li>O macarrons + fingers + patates</li>
+              <li>Postre: sandwix de nata, iogurt grec o corneto</li>
+              <li>Beguda: aigua mineral o refresc</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HORARI I UBICACIÓ -->
+  <section class="info" id="info">
+    <div class="info-inner">
+
+      <div>
+        <p class="section-pre">Horari</p>
+        <h2 class="section-title">Quan estem<br>oberts</h2>
+        <div>
+          <div class="horari-row"><span class="horari-dia">Dilluns — Divendres</span><span class="horari-hora">9:00 – 17:00</span></div>
+          <div class="horari-row"><span class="horari-dia">Dissabte</span><span class="horari-hora">9:00 – 18:00</span></div>
+          <div class="horari-row"><span class="horari-dia">Diumenge</span><span class="horari-hora">9:00 – 17:00</span></div>
+        </div>
+        <p style="font-size:0.78rem;color:#999;margin-top:16px;font-style:italic;">Només servei d'esmorzar, brunch i dinar. No hi ha sopars.</p>
+      </div>
+
+      <div>
+        <p class="section-pre">Com arribar</p>
+        <h2 class="section-title">On<br>estem</h2>
+        <p class="ubicació-address">
+          Ctra. de l'Església, km 5, 8<br>
+          Sarrià-Sant Gervasi<br>
+          08017 Barcelona
+        </p>
+        <a href="https://maps.google.com/?q=Ctra.+de+l'Església+km+5+Barcelona" target="_blank" class="mapa-btn">Obrir al mapa</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACTE -->
+  <section class="contacte" id="contacte">
+    <div class="contacte-inner">
+      <p class="section-pre">Contacte</p>
+      <h2 class="section-title">Estem aquí<br>per ajudar-te</h2>
+      <p class="section-body">Per a reserves, esdeveniments o qualsevol consulta, posa't en contacte amb nosaltres.</p>
+      <div class="contacte-links">
+
+        <a href="tel:+34932802649" class="contacte-link">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          932 80 26 49
+        </a>
+
+        <a href="mailto:elracodecollserola@gmail.com" class="contacte-link">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          elracodecollserola@gmail.com
+        </a>
+
+        <a href="https://www.instagram.com/el_raco_de_collserola" target="_blank" class="contacte-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          @el_raco_de_collserola
+        </a>
+
+        <a href="https://www.facebook.com/103719537836101" target="_blank" class="contacte-link">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">El Racó de Collserola</div>
+    <p class="footer-copy">© 2025 El Racó de Collserola · Cuina de mercat amb productes de temporada · Barcelona</p>
+  </footer>
+
+</body>
+</html>
